@@ -1,0 +1,15 @@
+# The current application cycle. Update this file each semester.
+# Dates use YYYY-MM-DD. Leave a value blank ("") until it is known;
+# the site then says the date will be posted soon.
+
+term: "Spring 2027"
+
+# Application deadline for this term.
+deadline: ""          # e.g. "2027-03-12"
+
+# Spring induction banquet. Cords and a charm or pin are handed out here.
+banquet:
+  date: ""            # e.g. "2027-05-01"
+  time: ""            # e.g. "6:00 to 8:30 PM"
+  place: ""           # e.g. "Titan Student Union, Pavilion A"
+  note: ""            # optional extra line, e.g. RSVP instructions

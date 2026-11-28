@@ -5,12 +5,17 @@ const path = require('path');
 process.env.CHROME_DISABLE_CRASHPAD = '1';
 
 async function testAccessibility() {
-  const files = ['index.html', 'privacy.html', 'tou.html'];
+  // Run `jekyll build` first; this checks the built pages in _site/.
+  const files = ['index.html', 'apply/index.html', 'members/index.html', 'privacy.html', 'tou.html'];
   
   console.log('🔍 Running accessibility tests on HTML files...\n');
   
   for (const file of files) {
-    const filePath = path.join(__dirname, file);
+    const filePath = path.join(__dirname, '_site', file);
+    if (!fs.existsSync(filePath)) {
+      console.error(`❌ ${file} not found in _site/. Run \`jekyll build\` first.`);
+      continue;
+    }
     const fileUrl = `file://${filePath}`;
     
     console.log(`\n${'='.repeat(60)}`);

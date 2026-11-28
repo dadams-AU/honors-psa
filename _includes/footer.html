@@ -1,0 +1,31 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-title">Pi Sigma Alpha at Cal State Fullerton</p>
+      <ul class="footer-links">
+        <li><a href="https://pisigmaalpha.org/">Pi Sigma Alpha D.C. Headquarters</a></li>
+        <li><a href="https://pisigmaalpha.org/chapter-programs-students/">Chapter programs</a></li>
+        <li><a href="https://pisigmaalpha.org/member-benefits/">Member benefits</a></li>
+        <li><a href="https://hss.fullerton.edu/paj/pi_sigma_alpha.aspx">Pi Sigma Alpha on the CSUF site</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-title">Contact</p>
+      <ul class="footer-links">
+        <li>{% if site.advisor.url != "" %}<a href="{{ site.advisor.url }}">{{ site.advisor.name }}, {{ site.advisor.role }}</a>{% else %}{{ site.advisor.name }}, {{ site.advisor.role }}{% endif %}</li>
+        {% if site.advisor.email != "" %}<li><a href="mailto:{{ site.advisor.email }}">{{ site.advisor.email }}</a></li>{% endif %}
+        <li><a href="{{ '/privacy.html' | relative_url }}">Privacy Policy</a></li>
+        <li><a href="{{ '/tou.html' | relative_url }}">Terms of Use</a></li>
+      </ul>
+    </div>
+    <div class="footer-mark">
+      <a href="https://www.fullerton.edu">
+        <picture>
+          <source srcset="{{ '/images/CalStateFullerton-reversed-R.png' | relative_url }}" media="(prefers-color-scheme: dark)">
+          <img src="{{ '/images/CalStateFullerton-color-R.png' | relative_url }}" alt="Cal State Fullerton website" width="200" height="32">
+        </picture>
+      </a>
+      <p class="copyright">Copyright © {{ site.time | date: "%Y" }} {% if site.site_contact.url != "" %}<a href="{{ site.site_contact.url }}">{{ site.site_contact.name }}</a>{% else %}{{ site.site_contact.name }}{% endif %}</p>
+    </div>
+  </div>
+</footer>

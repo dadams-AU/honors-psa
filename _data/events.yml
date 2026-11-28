@@ -1,0 +1,9 @@
+# Upcoming chapter events (the banquet lives in cycle.yml).
+# Past events can stay; the site only shows events dated today or later.
+#
+# - title: "Guest speaker: city manager panel"
+#   date: "2027-02-18"      # YYYY-MM-DD
+#   time: "12:00 to 1:00 PM"
+#   place: "Gordon Hall 211"
+#   link: ""                # optional RSVP or info link
+[]

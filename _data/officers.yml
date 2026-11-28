@@ -1,0 +1,10 @@
+# Chapter officers for the current year. List only officers who have
+# agreed to appear on the site. Photo is optional: put the image in
+# /images/officers/ and give its file name.
+#
+# - name: "Jordan Lee"
+#   role: "President"
+#   photo: "jordan-lee.jpg"
+#
+# An empty list shows "Officers will be listed here soon."
+[]

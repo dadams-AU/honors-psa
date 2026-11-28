@@ -1,0 +1,44 @@
+# Site settings for psa.csuf.club (built by Jekyll on GitHub Pages).
+# Each semester, update _data/cycle.yml. Officers and events live in
+# _data/officers.yml and _data/events.yml.
+title: Pi Sigma Alpha
+society_long: National Political Science Honor Society
+chapter: Epsilon-Eta
+description: >-
+  Pi Sigma Alpha, the National Political Science Honor Society, Epsilon-Eta
+  chapter at Cal State Fullerton. Eligibility, deadlines and the membership
+  application.
+url: https://psa.csuf.club
+baseurl: ""
+lang: en
+logo: /images/psa-logo.jpeg
+logo_alt: Pi Sigma Alpha logo
+# The chapter's faculty advisor. Add an email to show it on the site.
+advisor:
+  name: Rob Robinson
+  role: Faculty Advisor
+  email: ""
+  url: ""
+# Who maintains the site. Used for the privacy contact, the form's
+# error message and the copyright line.
+site_contact:
+  name: David P. Adams
+  email: dpadams@fullerton.edu
+  url: https://dadams.io
+formspree_endpoint: https://formspree.io/f/xwpnajpz
+fee_total: "$50"
+fee_local: "$15"
+fee_national: "$35"
+
+markdown: kramdown
+exclude:
+  - README.md
+  - WARP.md
+  - ACCESSIBILITY-REPORT.md
+  - LICENSE
+  - package.json
+  - package-lock.json
+  - test-accessibility.js
+  - node_modules
+  - Gemfile
+  - Gemfile.lock

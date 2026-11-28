@@ -1,0 +1,230 @@
+---
+layout: default
+title: Apply
+description: Apply to the Epsilon-Eta chapter of Pi Sigma Alpha, the National Political Science Honor Society, at Cal State Fullerton.
+---
+<div class="page-head">
+  <div class="wrap narrow">
+    <h1>Apply to Pi Sigma Alpha</h1>
+    {% include deadline.html %}
+    <p class="lead">Your information will be sent to the faculty advisor for review. Expect an email about your application status about one week after the deadline.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <details class="req-summary">
+    <summary>Check the requirements first</summary>
+    <div class="two-col">
+      <div>
+        <h2 class="h3">Undergraduate students</h2>
+        <ul class="checklist">
+          <li>Minimum 3.0 cumulative GPA</li>
+          <li>Minimum 3.25 political science GPA</li>
+          <li>Ten units completed in political science</li>
+          <li>At least three upper-division units (300-level or higher)</li>
+          <li>Open to political science majors and minors</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="h3">Graduate students</h2>
+        <ul class="checklist">
+          <li>Minimum 3.5 GPA</li>
+          <li>Nine graduate-level units completed toward the master's degree</li>
+        </ul>
+      </div>
+    </div>
+    <p>Only completed units count. Membership is {{ site.fee_total }}: {{ site.fee_local }} in local dues, which must be paid before your application is processed, and {{ site.fee_national }} in national dues, paid online after acceptance.</p>
+  </details>
+
+  <div id="application-area">
+  <form id="application" class="app-form" action="{{ site.formspree_endpoint }}" method="POST" novalidate aria-describedby="required-note">
+    <p id="required-note" class="muted">Fields marked with an asterisk (*) are required.</p>
+    <div class="form-alert" role="alert" hidden></div>
+
+    <fieldset>
+      <legend>Your name</legend>
+      <div class="row row-3">
+        <div class="field">
+          <label for="firstName">First name <span aria-hidden="true">*</span></label>
+          <input type="text" id="firstName" name="firstName" autocomplete="given-name" required>
+        </div>
+        <div class="field">
+          <label for="middleInitial">Middle initial</label>
+          <input type="text" id="middleInitial" name="MI" autocomplete="additional-name" maxlength="1">
+        </div>
+        <div class="field">
+          <label for="lastName">Last name <span aria-hidden="true">*</span></label>
+          <input type="text" id="lastName" name="lastName" autocomplete="family-name" required>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Mailing address</legend>
+      <div class="field">
+        <label for="address1">Address <span aria-hidden="true">*</span></label>
+        <input type="text" id="address1" name="address1" autocomplete="address-line1" required>
+      </div>
+      <div class="field">
+        <label for="address2">Apartment, suite or unit</label>
+        <input type="text" id="address2" name="address2" autocomplete="address-line2">
+      </div>
+      <div class="row row-3">
+        <div class="field">
+          <label for="city">City <span aria-hidden="true">*</span></label>
+          <input type="text" id="city" name="city" autocomplete="address-level2" required>
+        </div>
+        <div class="field">
+          <label for="state">State <span aria-hidden="true">*</span></label>
+          <select id="state" name="state" autocomplete="address-level1" required>
+          <option value="">Select…</option>
+          <option value="AL">Alabama</option>
+          <option value="AK">Alaska</option>
+          <option value="AZ">Arizona</option>
+          <option value="AR">Arkansas</option>
+          <option value="CA">California</option>
+          <option value="CO">Colorado</option>
+          <option value="CT">Connecticut</option>
+          <option value="DE">Delaware</option>
+          <option value="DC">District Of Columbia</option>
+          <option value="FL">Florida</option>
+          <option value="GA">Georgia</option>
+          <option value="HI">Hawaii</option>
+          <option value="ID">Idaho</option>
+          <option value="IL">Illinois</option>
+          <option value="IN">Indiana</option>
+          <option value="IA">Iowa</option>
+          <option value="KS">Kansas</option>
+          <option value="KY">Kentucky</option>
+          <option value="LA">Louisiana</option>
+          <option value="ME">Maine</option>
+          <option value="MD">Maryland</option>
+          <option value="MA">Massachusetts</option>
+          <option value="MI">Michigan</option>
+          <option value="MN">Minnesota</option>
+          <option value="MS">Mississippi</option>
+          <option value="MO">Missouri</option>
+          <option value="MT">Montana</option>
+          <option value="NE">Nebraska</option>
+          <option value="NV">Nevada</option>
+          <option value="NH">New Hampshire</option>
+          <option value="NJ">New Jersey</option>
+          <option value="NM">New Mexico</option>
+          <option value="NY">New York</option>
+          <option value="NC">North Carolina</option>
+          <option value="ND">North Dakota</option>
+          <option value="OH">Ohio</option>
+          <option value="OK">Oklahoma</option>
+          <option value="OR">Oregon</option>
+          <option value="PA">Pennsylvania</option>
+          <option value="RI">Rhode Island</option>
+          <option value="SC">South Carolina</option>
+          <option value="SD">South Dakota</option>
+          <option value="TN">Tennessee</option>
+          <option value="TX">Texas</option>
+          <option value="UT">Utah</option>
+          <option value="VT">Vermont</option>
+          <option value="VA">Virginia</option>
+          <option value="WA">Washington</option>
+          <option value="WV">West Virginia</option>
+          <option value="WI">Wisconsin</option>
+          <option value="WY">Wyoming</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="postal-code">ZIP <span aria-hidden="true">*</span></label>
+          <input type="text" id="postal-code" name="postal-code" autocomplete="postal-code" inputmode="numeric" required>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Contact</legend>
+      <div class="row row-2">
+        <div class="field">
+          <label for="email">CSUF email <span aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" aria-describedby="emailHelp" required>
+          <p class="hint" id="emailHelp">Ends in @csu.fullerton.edu or @fullerton.edu</p>
+        </div>
+        <div class="field">
+          <label for="nonemail">Personal email <span aria-hidden="true">*</span></label>
+          <input type="email" id="nonemail" name="nonemail" autocomplete="email" aria-describedby="nonemailHelp" required>
+          <p class="hint" id="nonemailHelp">So we can reach you after you graduate</p>
+        </div>
+      </div>
+      <div class="row row-2">
+        <div class="field">
+          <label for="phone">Phone <span aria-hidden="true">*</span></label>
+          <input type="tel" id="phone" name="Phone" autocomplete="tel" pattern="(\+?1[\s.\-]?)?(\(\d{3}\)|\d{3})[\s.\-]?\d{3}[\s.\-]?\d{4}" title="10-digit phone number, for example 657-278-2011" aria-describedby="phoneHelp" required>
+          <p class="hint" id="phoneHelp">Example: 657-278-2011</p>
+        </div>
+        <div class="field">
+          <label for="CWID">CWID <span aria-hidden="true">*</span></label>
+          <input type="text" id="CWID" name="CWID" pattern="\d{9}" inputmode="numeric" maxlength="9" autocomplete="off" title="9-digit CWID" aria-describedby="cwidHelp" required>
+          <p class="hint" id="cwidHelp">Your 9-digit campus-wide ID</p>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Academic record</legend>
+      <div class="row row-3">
+        <div class="field">
+          <label for="class">Class level <span aria-hidden="true">*</span></label>
+          <select id="class" name="class" required>
+            <option value="">Select…</option>
+            <option value="sophomore">Sophomore</option>
+            <option value="junior">Junior</option>
+            <option value="senior">Senior</option>
+            <option value="graduate">Graduate</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="expectedGraduationSemester">Graduation semester <span aria-hidden="true">*</span></label>
+          <select id="expectedGraduationSemester" name="expectedGraduationSemester" required>
+            <option value="">Select…</option>
+            <option value="Spring">Spring</option>
+            <option value="Summer">Summer</option>
+            <option value="Fall">Fall</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="expectedGraduationYear">Graduation year <span aria-hidden="true">*</span></label>
+          <select id="expectedGraduationYear" name="expectedGraduationYear" required data-years="10">
+            <option value="">Select…</option>
+          </select>
+        </div>
+      </div>
+      <div class="row row-2">
+        <div class="field">
+          <label for="cumulativeGPA">Cumulative GPA <span aria-hidden="true">*</span></label>
+          <input type="number" id="cumulativeGPA" name="cumulativeGPA" step="0.001" min="3.0" max="4" inputmode="decimal" required>
+        </div>
+        <div class="field">
+          <label for="PSGPA">Political science GPA <span aria-hidden="true">*</span></label>
+          <input type="number" id="PSGPA" name="PSGPA" step="0.001" min="3.25" max="4" inputmode="decimal" required>
+        </div>
+      </div>
+      <div class="row row-2">
+        <div class="field">
+          <label for="totalPSunits">Total political science units completed <span aria-hidden="true">*</span></label>
+          <input type="number" id="totalPSunits" name="totalPSunits" min="9" required>
+        </div>
+        <div class="field">
+          <label for="upperDivisionUnits">Political science upper-division units completed <span aria-hidden="true">*</span></label>
+          <input type="number" id="upperDivisionUnits" name="upperDivisionUnits" min="3" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="MAUnits">Graduate units completed (if applicable)</label>
+        <input type="number" id="MAUnits" name="GradUnits" min="0">
+      </div>
+    </fieldset>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Submit application</button>
+      <button type="reset" class="btn btn-secondary">Clear form</button>
+    </div>
+  </form>
+  </div>
+</div>
