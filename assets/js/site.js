@@ -34,6 +34,49 @@
     }
   }
 
+  // Units fields follow the class level: undergraduates enter their
+  // undergraduate units, graduate students their graduate units. Fields for
+  // the other level are hidden and disabled, so they are neither required nor
+  // sent. Without JavaScript the form keeps the undergraduate fields required.
+  var classSelect = document.getElementById('class');
+  var levelGroups = form.querySelectorAll('[data-level]');
+
+  function clearFieldState(field) {
+    field.setCustomValidity('');
+    field.classList.remove('is-invalid');
+    field.removeAttribute('aria-invalid');
+    var err = document.getElementById(field.id + '-error');
+    if (err) err.remove();
+    var described = (field.getAttribute('aria-describedby') || '').split(' ').filter(function (id) {
+      return id && id !== field.id + '-error';
+    });
+    if (described.length) {
+      field.setAttribute('aria-describedby', described.join(' '));
+    } else {
+      field.removeAttribute('aria-describedby');
+    }
+  }
+
+  function applyClassLevel() {
+    var level = classSelect && classSelect.value === 'graduate' ? 'graduate' : 'undergraduate';
+    levelGroups.forEach(function (group) {
+      var show = group.getAttribute('data-level') === level;
+      group.hidden = !show;
+      group.querySelectorAll('input, select').forEach(function (field) {
+        field.disabled = !show;
+        if (field.hasAttribute('data-required')) field.required = show;
+        if (!show) clearFieldState(field);
+      });
+    });
+  }
+
+  if (classSelect && levelGroups.length) {
+    // The graduate units field is only required when this script runs.
+    form.querySelectorAll('.graduate-only').forEach(function (mark) { mark.hidden = false; });
+    applyClassLevel();
+    classSelect.addEventListener('change', applyClassLevel);
+  }
+
   var fields = form.querySelectorAll('input, select');
   var alertBox = form.querySelector('.form-alert');
 
@@ -121,13 +164,9 @@
 
   form.addEventListener('reset', function () {
     hideAlert();
-    fields.forEach(function (field) {
-      field.setCustomValidity('');
-      field.classList.remove('is-invalid');
-      field.removeAttribute('aria-invalid');
-      var err = document.getElementById(field.id + '-error');
-      if (err) err.remove();
-    });
+    fields.forEach(clearFieldState);
+    // The reset clears the class level after this handler runs.
+    if (classSelect && levelGroups.length) setTimeout(applyClassLevel, 0);
   });
 
   form.addEventListener('submit', function (event) {

@@ -305,3 +305,6 @@ fieldset > .hint { margin: 0 0 1rem; }
 }
 
 .local-nav .nav-apply[aria-current="page"] { box-shadow: 0 3px 0 var(--orange); }
+
+/* Units fields for the other class level, hidden by site.js */
+[data-level][hidden] { display: none; }
