@@ -1,0 +1,23 @@
+{% assign cycle = site.data.cycle %}
+{% assign today = site.time | date: "%Y-%m-%d" %}
+<ul class="events">
+  <li class="event event-banquet">
+    {% if cycle.banquet.date and cycle.banquet.date != "" %}
+    <p class="event-date">{{ cycle.banquet.date | date: "%a, %b %-d, %Y" }}{% if cycle.banquet.time != "" %} · {{ cycle.banquet.time }}{% endif %}</p>
+    <h3>{{ cycle.term | split: " " | last }} induction banquet</h3>
+    {% if cycle.banquet.place != "" %}<p>{{ cycle.banquet.place }}</p>{% endif %}
+    {% if cycle.banquet.note != "" %}<p>{{ cycle.banquet.note }}</p>{% endif %}
+    {% else %}
+    <p class="event-date">Date to be announced</p>
+    <h3>Spring induction banquet</h3>
+    <p>New members are inducted and receive their honor cords and a charm or pin. The date and place will be posted here.</p>
+    {% endif %}
+  </li>
+  {% for e in site.data.events %}{% if e.date >= today %}
+  <li class="event">
+    <p class="event-date">{{ e.date | date: "%a, %b %-d, %Y" }}{% if e.time and e.time != "" %} · {{ e.time }}{% endif %}</p>
+    <h3>{% if e.link and e.link != "" %}<a href="{{ e.link }}">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}</h3>
+    {% if e.place and e.place != "" %}<p>{{ e.place }}</p>{% endif %}
+  </li>
+  {% endif %}{% endfor %}
+</ul>

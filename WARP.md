@@ -1,131 +1,40 @@
 # WARP.md
 
-This file provides guidance to WARP (warp.dev) when working with code in this repository.
+This file provides guidance to WARP (warp.dev) and other coding agents working in this repository.
 
-## Project Overview
+## Project overview
 
-This is a static HTML website for Cal State Fullerton's Political Science Honor Societies: Pi Alpha Alpha (Public Administration) and Pi Sigma Alpha (Political Science). The site serves as an information portal and application platform for current and prospective honor society members.
+The website for the Epsilon-Eta chapter of Pi Sigma Alpha, the National Political Science Honor Society, at Cal State Fullerton, served at https://psa.csuf.club. It is one of three sites in the POSC Honor Societies family: this one, paa.csuf.club (Pi Alpha Alpha) and the csuf.club portal. It shares its layouts, styles and script with the Pi Alpha Alpha site; keep changes to those in step across both repos. Each lives in its own repository.
 
-## Architecture & Structure
+## Structure
 
-### Core Website Structure
-- **`index.html`**: Landing page with navigation to both honor societies
-- **`paa.html`**: Pi Alpha Alpha (Public Administration) society page with embedded application modals
-- **`psa.html`**: Pi Sigma Alpha (Political Science) society page with embedded application modals
-- **Legal pages**: `privacy.html` and `tou.html` (Terms of Use)
+- `_config.yml`: site title, faculty advisor (Rob Robinson), site contact (David P. Adams, privacy contact and copyright), dues, Formspree endpoint.
+- `_data/`: content that changes each semester (`cycle.yml`, `officers.yml`, `events.yml`, `faq.yml`). Prefer editing these over the templates.
+- `_layouts/default.html`, `_layouts/page.html`: page shells.
+- `_includes/`: `head.html`, `header.html`, `footer.html`, `deadline.html` (status line), `upcoming.html` (banquet and events).
+- `index.html`: home page (why join, eligibility, how it works, upcoming, officers, FAQ).
+- `apply/index.html`: the application form. Field `name` attributes are what Formspree emails; don't rename them.
+- `members/index.md`: what new members do next (local and national dues, banquet, cords and charm or pin).
+- `privacy.html`, `tou.html`: legal text in the page layout.
+- `assets/css/site.css`: all styles. CSUF web palette tokens on `:root`, dark-mode overrides under `prefers-color-scheme: dark`. CSUF orange is decorative only, never text.
+- `assets/js/site.js`: deadline status text and form validation and submission.
 
-### Static Assets
-- **`css/`**: Contains `styles.css` (main Bootstrap-based styles) and `cover.css` (landing page styles)
-- **`js/`**: Contains `scripts.js` (deadline banner logic and basic interactions)
-- **`images/`**: Large collection of society logos, campus photos, and application-related images
+## Development
 
-### Deployment Structure
-- **`_site/`**: GitHub Pages deployment directory containing built/processed versions of all files
-- **`_site/CNAME`**: Custom domain configuration for `posc-societies.com`
-
-## Technology Stack
-
-### Frontend Framework
-- **Bootstrap 5.2.3**: Primary UI framework loaded via CDN
-- **Font Awesome 6.3.0**: Icon library for UI elements
-- **Google Fonts**: Custom typography (Montserrat, Roboto Slab, Cinzel, Ubuntu)
-
-### Form Integration
-- **Formspree**: Third-party form processing service for membership applications
-- **reCaptcha**: Google's spam prevention service integrated with forms
-- **Important**: Forms use demonstration API keys that need replacement for production use
-
-### JavaScript Functionality
-- Date-based deadline banner control in `scripts.js`
-- Bootstrap modal system for application forms and information displays
-- Responsive navigation with mobile hamburger menu
-
-## Development Workflow
-
-### Local Development
 ```bash
-# Clone the repository
-git clone https://github.com/dadams-AU/honors.git
-cd honors
-
-# Open in browser for development
-# No build process required - static HTML files
-python -m http.server 8000  # For local testing with CORS if needed
+gem install jekyll -v 3.10.0 kramdown-parser-gfm webrick
+jekyll serve          # http://localhost:4000
+jekyll build          # writes _site/
+node test-accessibility.js   # pa11y against _site/, after npm install
 ```
-
-### File Editing
-- HTML files can be edited directly
-- CSS changes in `css/styles.css` and `css/cover.css`
-- JavaScript modifications in `js/scripts.js`
-- Image assets in `images/` directory
-
-### Testing Forms
-- Forms currently use demonstration Formspree/reCaptcha keys
-- For testing: Replace API keys in HTML form sections
-- Test form submissions and validation logic
-
-## Content Management
-
-### Updating Deadlines
-- Modify deadline date in `js/scripts.js` for banner display control
-- Update deadline text in HTML comment sections of society pages
-
-### Society Information Updates
-- Main content in `paa.html` and `psa.html` within section tags
-- Modal content for requirements, applications, and FAQs embedded in HTML
-- Maintain consistent styling with existing Bootstrap classes
 
 ## Deployment
 
-### GitHub Pages
-- Site auto-deploys from `_site/` directory
-- Custom domain configured via `CNAME` file
-- Any changes to main HTML files should be reflected in `_site/` directory
+`.github/workflows/pages.yml` builds with `actions/jekyll-build-pages` and deploys with `actions/deploy-pages` on every push to `main`. The custom domain is set in the repository's Pages settings and in `CNAME`.
 
-### File Synchronization
-The `_site/` directory contains processed versions of main files. When editing:
-1. Make changes to root-level files
-2. Copy changes to corresponding `_site/` files for deployment
-3. Ensure `_site/` directory stays synchronized for GitHub Pages
+## Conventions
 
-## Key Configuration Points
-
-### API Keys & External Services
-- **Formspree endpoint**: Search for form action URLs in HTML files
-- **reCaptcha site keys**: Found in form HTML sections
-- **Font Awesome**: Currently using CDN version 6.3.0
-
-### Responsive Design
-- Bootstrap grid system used throughout
-- Mobile-first approach with responsive navigation
-- Image optimization important due to large file sizes in `images/`
-
-### SEO & Meta Data
-- Each page has appropriate meta tags for description and author
-- Semantic HTML structure with proper heading hierarchy
-- Alt text provided for images (verify completeness)
-
-## Common Tasks
-
-### Update Application Deadlines
-1. Edit date in `js/scripts.js`
-2. Update any hardcoded deadline text in HTML files
-3. Test banner display logic
-
-### Add New Honor Society
-1. Create new HTML file following `paa.html` or `psa.html` structure
-2. Add navigation links in all pages
-3. Create corresponding events page
-4. Add society logo to `images/` directory
-
-### Modify Form Fields
-1. Locate form sections in society HTML files
-2. Update form HTML while maintaining Bootstrap styling
-3. Ensure Formspree integration remains functional
-4. Test form validation and submission
-
-### Update Styling
-1. Modify `css/styles.css` for global changes
-2. Use `css/cover.css` for landing page specific styles
-3. Maintain Bootstrap class consistency
-4. Test responsive behavior across devices
+- Keep the form open all year. The deadline in `_data/cycle.yml` only changes the status text.
+- Keep the mailing-address fields.
+- Keep FAQ answers in the advisor's own wording.
+- Check color contrast against WCAG AA in both light and dark mode when changing colors.

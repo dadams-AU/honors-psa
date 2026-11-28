@@ -1,0 +1,9 @@
+{% comment %}Current-cycle deadline line. Forms stay open all year.{% endcomment %}
+{% assign cycle = site.data.cycle %}
+{% if cycle.deadline and cycle.deadline != "" %}
+<p class="status" data-deadline="{{ cycle.deadline }}" data-term="{{ cycle.term }}">
+  <span class="status-text">{{ cycle.term }} applications are due <strong>{{ cycle.deadline | date: "%A, %B %-d, %Y" }}</strong>.</span>
+</p>
+{% else %}
+<p class="status"><span class="status-text">The {{ cycle.term }} application deadline will be posted here soon.</span></p>
+{% endif %}

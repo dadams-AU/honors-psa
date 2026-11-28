@@ -1,0 +1,25 @@
+# Frequently asked questions, shown on the home page.
+# Each id becomes a link: https://psa.csuf.club/#faq-<id>
+# Answers may use simple HTML such as <strong>.
+
+- id: when-to-apply
+  q: "When can I submit my application for Pi Sigma Alpha (ΠΣΑ)?"
+  a: "We accept applications for new members each Fall and Spring semester. Please check this page for the application at the beginning of the semester and submit it by the listed due date. We do not accept applications during the Summer semester."
+- id: decision
+  q: "I already submitted my application. When will I hear if I am accepted?"
+  a: "Thank you for your application! Applications are typically processed together after the fall and spring application deadlines. You can expect to receive an email about your application status approximately one week after the deadline. We appreciate your patience during the review process."
+- id: gpa-below
+  q: "My GPA is just below the qualification GPA. Can I still join?"
+  a: "We appreciate your interest in joining Pi Sigma Alpha! Unfortunately, we must follow the GPA standards established by the national Honor Society and can only accept students who currently meet the minimum qualification requirements. We encourage you to continue your academic excellence and apply again in a future semester when you meet the requirements."
+- id: units-in-progress
+  q: "If you count the classes I'm currently taking, then I have the required number of units. Can I join now?"
+  a: "Thank you for your question! Unfortunately, qualification is based only on completed units, not units currently in progress. We encourage you to apply once you have successfully completed the required coursework. We look forward to receiving your application in a future semester!"
+- id: missed-deadline
+  q: "I missed the deadline for this semester; can you still take my application?"
+  a: "Thank you for your interest in joining! Unfortunately, we cannot accept applications after the deadline as our paperwork must be completed and submitted to the national office within a specific timeframe. However, we would be delighted to receive your application next semester and encourage you to mark your calendar for the upcoming deadline."
+- id: graduating
+  q: "I'll have the qualifying GPA for Pi Sigma Alpha at the end of the semester I graduate. Can I still join?"
+  a: "Absolutely! You may join ΠΣΑ as a CSUF graduate as long as you meet the qualifying GPA requirements upon graduation. We welcome you to submit your application and look forward to having you as a member of our honor society."
+- id: cords
+  q: "When do I get my commencement cords and charm or pin?"
+  a: "New chapter members receive their graduation cords and charm or pin at our annual banquet held at the end of the spring semester. If you're unable to attend the banquet, don't worry! The chapter advisor will email you with instructions on how to pick up your items after the event."
